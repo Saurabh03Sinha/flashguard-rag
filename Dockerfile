@@ -8,9 +8,10 @@ WORKDIR /app
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-# Step 4: Copy your Python script and knowledge file into the container
-COPY rag.py .
+# Step 4: Copy the application package and knowledge base into the container
+COPY ./app ./app
 COPY knowledge.txt .
 
-# Step 5: Run the script when the container starts
-CMD ["python", "rag.py"]
+# Step 5: Expose the port and start the ASGI web server
+EXPOSE 8000
+CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]

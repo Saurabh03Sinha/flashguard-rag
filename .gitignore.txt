@@ -1,3 +1,14 @@
+# Python caches and environments
 venv/
 __pycache__/
-chroma_langchain_db/
+*.pyc
+
+# Local Chroma Database files (if you ever test locally outside docker)
+chroma_db/
+.chroma/
+
+# Environment variables
+.env
+
+# You can optionally ignore your knowledge.txt if it contains private company data
+# knowledge.txt
